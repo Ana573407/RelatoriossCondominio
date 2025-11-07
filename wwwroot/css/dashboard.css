@@ -1,0 +1,343 @@
+/* =======================
+   RESET E BODY
+   ======================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6f7fb;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =======================
+   HEADER
+   ======================= */
+.header {
+    background: #6a0dad;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header small {
+    font-weight: 300;
+    font-size: 14px;
+}
+
+/* =======================
+   MAIN CONTENT
+   ======================= */
+.main-content {
+    flex: 1;
+    padding: 0 20px;
+}
+
+/* Período dos botões */
+.period-selector {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    background: white;
+    font-weight: 600;
+    color: #333;
+    transition: background 0.3s ease;
+}
+
+.btn.selected {
+    background: #6a0dad;
+    color: white;
+    border-color: #6a0dad;
+}
+
+.btn:hover {
+    background: #f0f0f0;
+}
+
+/* =======================
+   CARDS DE ESTATÍSTICAS
+   ======================= */
+.cards,
+.bottom-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card.green { color: #00b300; }
+.card.blue { color: #4a90e2; }
+.card.purple { color: #9b59b6; }
+.card.orange { color: #f39c12; }
+.card.white { color: black; }
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+/* =======================
+   TABS
+   ======================= */
+.tabs {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.tab {
+    background: #ddd;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.tab.selected { 
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra para simular a imagem */
+    color: #444;
+}
+.tab:hover { background: #ccc; }
+
+/* =======================
+   GRÁFICOS E CONTEÚDO (Geral)
+   ======================= */
+.content {
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container h4 {
+    margin-bottom: 10px;
+}
+
+.chart-container small {
+    font-size: 14px;
+    color: #777;
+}
+
+/* =======================
+   ESTILOS ESPECÍFICOS: ABA MORADORES (Gráficos Lado a Lado)
+   ======================= */
+.content.moradores {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card-chart {
+    flex: 1;
+    min-width: 45%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Distribuição de Moradores (Esquerda) */
+.data-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.data-item .label {
+    width: 100px;
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin: 0 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-bar.blue {
+    background-color: #4F46E5; /* Proprietários */
+}
+
+.progress-bar.purple {
+    background-color: #9333ea; /* Locatários */
+}
+
+.data-item .value {
+    width: 90px;
+    text-align: right;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Ocupação por Bloco (Direita) */
+.data-item-block {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.data-item-block .label {
+    width: 80px;
+    font-weight: 500;
+}
+
+.block-bar-container {
+    flex-grow: 1;
+    height: 16px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin: 0 10px;
+}
+
+.block-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    background-color: #22C55E; /* Verde */
+}
+
+.data-item-block .value {
+    width: 100px;
+    text-align: right;
+    font-weight: 500;
+    color: #444;
+}
+
+/* =======================
+   ESTILOS ESPECÍFICOS: ABA ACESSOS
+   ======================= */
+
+.content.acessos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bottom-access-card {
+    max-width: 500px; /* Card inferior menor e centralizado */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* GRÁFICO DE BARRAS (Controle de Acessos) */
+.access-bar-chart {
+    display: flex;
+    align-items: flex-end;
+    height: 250px;
+    gap: 15px;
+    padding-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.access-bar-chart .bar {
+    flex-grow: 1;
+    background-color: #8b5cf6; /* Roxo principal da imagem */
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    transition: height 0.5s ease;
+    min-width: 30px;
+}
+
+.access-bar-chart .bar span {
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    padding-top: 10px;
+}
+
+/* Cores específicas para Tipos de Acesso */
+.progress-bar.orange {
+    background-color: #F97316; /* Entregas - Laranja */
+}
+.progress-bar.purple-dark {
+    background-color: #8b5cf6; /* Funcionários - Roxo */
+}
+/* Reutilizando .progress-bar.green (Moradores) e .progress-bar.blue (Visitantes) */
+
+/* =======================
+   MEDIA QUERIES
+   ======================= */
+@media (max-width: 992px) {
+    .content.moradores {
+        flex-direction: column; 
+    }
+    .card-chart {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .cards, .bottom-cards { flex-direction: column; gap: 15px; }
+    .period-selector { flex-direction: column; gap: 10px; }
+    .tab { padding: 8px 16px; }
+    .chart-container { padding: 15px; }
+    .chart-container canvas { max-height: 300px; }
+    .access-bar-chart { height: 200px; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+    .header h2 { font-size: 20px; }
+    .card .icon { font-size: 20px; }
+    .card p { font-size: 14px; }
+    .tab { padding: 8px 12px; }
+    .access-bar-chart { height: 150px; gap: 5px; }
+    .access-bar-chart .bar span { font-size: 11px; }
+    
+    .data-item .label, .data-item-block .label { width: 80px; }
+    .data-item .value, .data-item-block .value { width: 70px; }
+}

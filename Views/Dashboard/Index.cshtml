@@ -1,0 +1,192 @@
+@model RelatoriosCondominio.Models.DashBoardData
+@{
+    ViewData["Title"] = "Meu Painel";
+    // Define a seção de scripts para carregar o dashboard.js após as bibliotecas
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" />
+@* REMOVIDA A IMPORTAÇÃO DO CHART.JS AQUI (MANTIDA NO _Layout) *@
+
+<div class="header">
+    <h2>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-bar-chart" viewBox="0 0 16 16">
+            <path d="M0 0h1v15h15v1H0V0z"/>
+            <path d="M2 11h1v4H2v-4zm3-6h1v10H5V5zm3 3h1v7H8V8zm3-5h1v12h-1V3z"/>
+        </svg> Meu Painel
+    </h2>
+    <small>Visão geral das suas informações</small>
+</div>
+
+<main class="main-content">
+    <div class="period-selector">
+        <button class="btn">Última Semana</button>
+        <button class="btn selected">Último Mês</button>
+        <button class="btn">Último Ano</button>
+    </div>
+
+    <div class="cards">
+        <div class="card green">
+            <span class="icon">✔️</span>
+            <h3>Pagamentos em Dia</h3>
+            <p>@Model.PagamentosDia/@Model.TotalPagamentosDia</p>
+        </div>
+        <div class="card blue">
+            <span class="icon">🔔</span>
+            <h3>Avisos Lidos</h3>
+            <p>@Model.AvisosLidos/@Model.TotalAvisos</p>
+        </div>
+        <div class="card purple">
+            <span class="icon">🛡️</span>
+            <h3>Acessos este Mês</h3>
+            <p>@Model.AcessosMes</p>
+        </div>
+        <div class="card orange">
+            <span class="icon">📅</span>
+            <h3>Reservas Ativas</h3>
+            <p>@Model.ReservasAtivas</p>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab selected" data-tab="geral">Visão Geral</button>
+        <button class="tab" data-tab="moradores">Moradores</button>
+        <button class="tab" data-tab="acessos">Acessos</button>
+    </div>
+
+    <div class="content geral" id="geralContent">
+        <div class="chart-container">
+            <h4>Atividade Geral - Últimos 7 Dias</h4>
+            <small>Pagamentos, avisos e acessos</small>
+            <canvas id="pagamentosChart" 
+                    data-pagamentos="@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PagamentosUltimos7Dias))">
+            </canvas>
+        </div>
+    </div>
+
+    @* ABA MORADORES - Layout Simulado por CSS *@
+    <div class="content moradores" id="moradoresContent" style="display:none;">
+        <div class="card-chart">
+            <h4>Distribuição de Moradores</h4>
+            <div class="data-group">
+                <div class="data-item">
+                    <span class="label">Proprietários</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar blue" style="width: 58%;"></div>
+                    </div>
+                    <span class="value">82 (58%)</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">Locatários</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar purple" style="width: 42%;"></div>
+                    </div>
+                    <span class="value">60 (42%)</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-chart">
+            <h4>Ocupação por Bloco</h4>
+            <div class="data-group-block">
+                <div class="data-item-block">
+                    <span class="label">Bloco A</span>
+                    <div class="block-bar-container">
+                        <div class="block-bar green" style="width: 100%;"></div>
+                    </div>
+                    <span class="value">14/14 (100%)</span>
+                </div>
+                <div class="data-item-block">
+                    <span class="label">Bloco B</span>
+                    <div class="block-bar-container">
+                        <div class="block-bar green" style="width: 93%;"></div>
+                    </div>
+                    <span class="value">13/14 (93%)</span>
+                </div>
+                <div class="data-item-block">
+                    <span class="label">Bloco C</span>
+                    <div class="block-bar-container">
+                        <div class="block-bar green" style="width: 100%;"></div>
+                    </div>
+                    <span class="value">14/14 (100%)</span>
+                </div>
+                <div class="data-item-block">
+                    <span class="label">Bloco D</span>
+                    <div class="block-bar-container">
+                        <div class="block-bar green" style="width: 100%;"></div>
+                    </div>
+                    <span class="value">14/14 (100%)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* ABA ACESSOS - Layout Simulado por CSS *@
+    <div class="content acessos" id="acessosContent" style="display:none;">
+        <div class="card-chart">
+            <h4>Controle de Acessos - Última Semana</h4>
+            <div class="access-bar-chart">
+                <div class="bar" style="height: 90%;"><span>Seg</span></div>
+                <div class="bar" style="height: 92%;"><span>Ter</span></div>
+                <div class="bar" style="height: 88%;"><span>Qua</span></div>
+                <div class="bar" style="height: 100%;"><span>Qui</span></div>
+                <div class="bar" style="height: 95%;"><span>Sex</span></div>
+                <div class="bar" style="height: 70%;"><span>Sáb</span></div>
+                <div class="bar" style="height: 60%;"><span>Dom</span></div>
+            </div>
+        </div>
+        
+        <div class="card-chart bottom-access-card">
+            <h4>Tipos de Acesso</h4>
+            <div class="data-group-access">
+                
+                <div class="data-item">
+                    <span class="label">Moradores</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar green" style="width: 65%;"></div>
+                    </div>
+                    <span class="value">685 (65%)</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Visitantes</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar blue" style="width: 23%;"></div>
+                    </div>
+                    <span class="value">245 (23%)</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Entregas</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar orange" style="width: 8%;"></div>
+                    </div>
+                    <span class="value">89 (8%)</span>
+                </div>
+                
+                <div class="data-item">
+                    <span class="label">Funcionários</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar purple-dark" style="width: 4%;"></div>
+                    </div>
+                    <span class="value">42 (4%)</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-cards">
+        <div class="card white">
+            <h4>Ocupação Total</h4>
+            <p>@Model.UnidadesOcupadas/@Model.TotalUnidades unidades</p>
+            <p>@Model.PercentualOcupacao% de ocupação</p>
+        </div>
+        <div class="card white">
+            <h4>Engajamento</h4>
+            <p>@Model.EngajamentoPercentual%<br/>Moradores ativos</p>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/dashboard.js")"></script>
+}
